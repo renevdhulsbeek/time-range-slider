@@ -1,2 +1,10 @@
 node_modules/
 .DS_Store
+
+# Licensed fonts: commit only the files fonts/fonts.css loads.
+fonts/**
+!fonts/**/
+!fonts/fonts.css
+!fonts/Salesforce Sans/SalesforceSans-Regular.woff2
+!fonts/Salesforce Sans/SalesforceSans-Bold.woff2
+!fonts/AvantGarde/AvantGardeForSalesforceW05-Dm.woff2

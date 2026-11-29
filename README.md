@@ -1,36 +1,37 @@
 # Time range slider
 
-Mobile prototype of a bottom-sheet control for picking a time range between 8:30 AM and 6:30 PM.
+Mobile prototype of a bottom-sheet control for picking a time range between 8:30 AM and 6:30 PM. The design lives in the Figma **Library** file; this repo mirrors its tokens and components.
 
-Open `index.html` in a browser. It is a single self-contained file with no build step.
+Open `index.html` through a local web server (ES modules don't load from `file://`), for example:
+
+```sh
+npx serve .
+```
+
+## Structure
+
+```
+tokens/        Design tokens exported from the Figma Library (source JSON + generated CSS)
+components/    Web Components mirroring the Figma components
+fonts/         Brand fonts (Salesforce Sans, Avant Garde For Salesforce)
+docs/          Component spec
+index.html     Demo page
+```
+
+- **Tokens:** see [tokens/README.md](tokens/README.md). Rebuild with `npm install && npm run tokens`.
+- **Components:** see [components/README.md](components/README.md) for the API and the Figma mapping.
+- **Spec:** [docs/Time Range Slider — Component Spec.md](<docs/Time Range Slider — Component Spec.md>).
 
 ## Behaviour
 
 - Two handles set the start and end time. They snap to 30-minute steps and always stay at least 30 minutes apart.
-- Pressing a handle shows a light blue halo behind the track, and the matching time stamp's text turns blue.
+- Pressing a handle shows a light blue halo behind the track, and the matching time stamp turns blue.
 - The results button counts mock sessions that fit fully inside the range.
 - The sheet slides up on load and slides down when the button is pressed. Tap the background to bring it back.
-- Handles work with touch, mouse and keyboard (arrow keys, Home, End).
+- Handles work with touch, mouse and keyboard (arrow keys, Page Up/Down, Home, End).
 
-## Specs
-
-| Token | Value |
-| --- | --- |
-| Sheet background | `#FFFFFF` |
-| Page background (key color) | `#FF0000` |
-| Text | `#032D60` |
-| Accent (range, handles, button) | `#2452FD` |
-| Button pressed | `#204AE3` |
-| Button text | `#FFFFFF` |
-| Selected state / time stamp background | `#EBF1FF` |
-| Active time stamp text | `#2654FF` |
-| Track | `#E1E8FA` |
-| Time stamp size | 21px |
-| Title to time stamps | 40px |
-| Sheet bottom padding | 48px |
-| Sheet animation | 200ms, `cubic-bezier(0, 1, 0.16, 1)` |
+The red page background is a key color for the prototype only.
 
 ## Fonts
 
-- Body: Nunito Sans, loaded from Google Fonts.
-- Title: ITC Avant Garde Gothic if installed on the device, otherwise TeX Gyre Adventor (bold), which is embedded in `index.html` as a Latin subset. TeX Gyre Adventor is distributed under the GUST Font License; see `FONT-LICENSE.txt`.
+The fonts are licensed. Only the three files the tokens use are committed (Salesforce Sans Regular and Bold, Avant Garde For Salesforce Demi); everything else in `fonts/` is ignored by git. The deployed site serves these files, so check the license allows that.
