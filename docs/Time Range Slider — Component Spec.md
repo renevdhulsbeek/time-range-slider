@@ -130,12 +130,11 @@ All values below match the components in the Figma Library and the code in `comp
 | `content/accent/primary/default` | #2654FF | Active time and AM/PM, Reset |
 | `surface/accent/primary/default` | #2654FF | Range fill, handles, results button |
 | `content/inverse/primary` | #FFFFFF | Results button label |
-| `surface/base/secondary` | #EBF1FF | Time stamp background, halo, inner dot |
+| `surface/base/secondary` | #EBF1FF | Time stamp background, halo, inner dot; page background behind the sheet |
 | `surface/base/tertiary` | #E1E7F5 | Track |
 | `surface/base/quaternary` | #D3D9E5 | Grabber |
 | `content/content/emphasis/secondary` | #7C88A3 | Scale labels; disabled Reset (at 50%) |
 | `border/accent/primary` | #2654FF | Focus ring |
-| (prototype only, no token) | #FF0000 | Background behind the sheet, used as a key color |
 
 **Typography**
 

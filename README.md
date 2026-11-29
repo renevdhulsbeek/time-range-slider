@@ -30,8 +30,6 @@ index.html     Demo page
 - The sheet slides up on load and slides down when the button is pressed. Tap the background to bring it back.
 - Handles work with touch, mouse and keyboard (arrow keys, Page Up/Down, Home, End).
 
-The red page background is a key color for the prototype only.
-
 ## Fonts
 
 The fonts are licensed. Only the three files the tokens use are committed (Salesforce Sans Regular and Bold, Avant Garde For Salesforce Demi); everything else in `fonts/` is ignored by git. The deployed site serves these files, so check the license allows that.
