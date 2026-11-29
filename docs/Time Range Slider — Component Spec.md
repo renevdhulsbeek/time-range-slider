@@ -1,6 +1,6 @@
 # Time Range Slider — Component Spec
 
-Nov 28, 2026 · @René
+Nov 28, 2026 · Updated Nov 29, 2026 · @René
 
 ## Overview
 
@@ -100,68 +100,72 @@ Each interactive part has a default state plus the states below. Rows marked *Pr
 
 | Part | State | Appearance | Trigger |
 | --- | --- | --- | --- |
-| Handle | Default | 20 px solid circle, accent blue | At rest |
-| Handle | Pressed | Grows to 110%; 8 px inner dot in selected tint; 52 px halo behind the track | Finger or pointer down on the handle |
-| Handle | Focused | 2 px accent ring with a 3 px gap | Keyboard focus |
+| Handle | Default | 20 px solid circle in `surface/accent/primary/default` | At rest |
+| Handle | Pressed | Knob grows to 110% (22 px); 8 px inner dot in `surface/base/secondary`; 48 px halo behind the track | Finger or pointer down on the handle |
+| Handle | Focused | 2 px `border/accent/primary` ring with a 3 px gap | Keyboard focus |
 | Handle | At limit (*Proposed*) | No visual change; one stronger haptic when it hits the other handle or the track end | Drag past an allowed position |
-| Time stamp | Default | Selected-tint background; navy time; grey AM/PM | At rest |
-| Time stamp | Active | Background unchanged; time and AM/PM turn active blue | Its handle is pressed or keyboard-focused |
-| Results button | Default | Accent blue, white label "N results" ("1 result" for one) | Range has matches |
-| Results button | Pressed | Pressed blue; scales to 97% | Finger or pointer down |
+| Time stamp | Default | `surface/base/secondary` background; time and AM/PM in `content/base/primary` | At rest |
+| Time stamp | Active | Background unchanged; time and AM/PM turn `content/accent/primary/default` | Its handle is pressed or keyboard-focused |
+| Results button | Default | `surface/accent/primary/default` fill, `content/inverse/primary` label "N results" ("1 result" for one) | Range has matches |
+| Results button | Pressed | Same fill as Default; scales to 97% | Finger or pointer down |
 | Results button | Empty | Label "No sessions"; 45% opacity | Range has no matches |
 | Results button | Loading (*Proposed*) | Keeps the last count, with a small spinner or dimmed label | Count is being fetched |
 | Results button | Error (*Proposed*) | Label "Show sessions" without a count | Count couldn't be fetched |
-| Reset | Enabled | Accent blue text | Range differs from the default |
-| Reset | Disabled | Grey text, 50% opacity | Range equals the default |
+| Reset | Enabled | `content/accent/primary/default` text | Range differs from the default |
+| Reset | Disabled | `content/content/emphasis/secondary` text at 50% opacity | Range equals the default |
 | Sheet | Hidden | Fully below the screen | Before opening; after applying |
 | Sheet | Entering / exiting | Sliding; see Motion | Open; results button pressed |
 | Sheet | Visible | Bottom-aligned, flush with the screen edge | Open and idle |
 
 ## Visual specs
 
-All values below match the current prototype. The token names are proposed semantic names to map onto the design system's primitives.
+All values below match the components in the Figma Library and the code in `components/`. Names in code format are Library variables and text styles; in CSS they become custom properties (`content/base/primary` → `--content-base-primary`). Values marked "no token" have no Library variable yet.
 
 **Color**
 
-| Proposed token | Value | Used for |
+| Token | Value | Used for |
 | --- | --- | --- |
-| `color.surface.sheet` | #FFFFFF | Sheet background |
-| `color.text.primary` | #032D60 | Title, times, arrow |
-| `color.text.secondary` | #8692A9 | AM/PM, scale labels |
-| `color.action.primary` | #2452FD | Range fill, handles, results button, Reset |
-| `color.action.primary.pressed` | #204AE3 | Results button pressed |
-| `color.text.on-action` | #FFFFFF | Results button label |
-| `color.selection.subtle` | #EBF1FF | Halo, inner dot, time stamp background |
-| `color.selection.text` | #2654FF | Active time stamp text |
-| `color.track` | #E1E8FA | Track |
-| (prototype only) | #FF0000 | Background behind the sheet, used as a key color |
+| `surface/base/primary/default` | #FFFFFF | Sheet background |
+| `content/base/primary` | #032D60 | Title, times, AM/PM, arrow |
+| `content/accent/primary/default` | #2654FF | Active time and AM/PM, Reset |
+| `surface/accent/primary/default` | #2654FF | Range fill, handles, results button |
+| `content/inverse/primary` | #FFFFFF | Results button label |
+| `surface/base/secondary` | #EBF1FF | Time stamp background, halo, inner dot |
+| `surface/base/tertiary` | #E1E7F5 | Track |
+| `surface/base/quaternary` | #D3D9E5 | Grabber |
+| `content/content/emphasis/secondary` | #7C88A3 | Scale labels; disabled Reset (at 50%) |
+| `border/accent/primary` | #2654FF | Focus ring |
+| (prototype only, no token) | #FF0000 | Background behind the sheet, used as a key color |
 
 **Typography**
 
-| Element | Font | Size | Weight |
-| --- | --- | --- | --- |
-| Title | ITC Avant Garde Gothic (TeX Gyre Adventor fallback) | 17 px | Bold |
-| Time | Nunito Sans, tabular figures | 21 px | ExtraBold (800) |
-| AM/PM | Nunito Sans | 15 px | Regular |
-| Scale labels | Nunito Sans | 12 px | Regular |
-| Reset | Nunito Sans | 15 px | SemiBold |
-| Results button | Nunito Sans | 17 px | ExtraBold (800) |
+All text uses Salesforce Sans. Sizes follow the Typography collection's Baseline mode and scale up in the Extra Large (Accessibility) mode.
+
+| Element | Text style | Font, size / line height |
+| --- | --- | --- |
+| Title | `title/medium` | Bold 18/26 |
+| Time | `title/large` | Bold 20/28, tabular figures |
+| AM/PM | `body/medium` | Regular 16/24 |
+| Scale labels | `caption/medium` | Regular 12/18 |
+| Reset | `action/medium` | Bold 14/20 |
+| Results button | `action/large` | Bold 16/24 |
 
 **Size and spacing**
 
 | Element | Spec |
 | --- | --- |
-| Sheet | Max width 440 px; top corners 28 px radius; padding 10 px top, 24 px sides, 48 px bottom |
-| Grabber | 36 × 5 px, 3 px radius; 18 px below it |
-| Title to time stamps | 40 px |
-| Time stamp | Padding 9 × 14 px; 14 px radius; min width 122 px; 10 px gap to the arrow |
+| Sheet | Max width 440 px (no token); top corners `radius/xx-large` (40 px); padding 10 px top (no token), `space/24` sides, `space/48` bottom |
+| Grabber | 36 × 5 px, 3 px radius; 18 px below it (no token) |
+| Title to time stamps | `space/40` |
+| Time stamp | Padding 9 × 14 px; 14 px radius; min width 122 px; 5 px between time and AM/PM; 10 px gap to the arrow (no tokens) |
 | Arrow | 18 × 18 px |
-| Time stamps to slider | 22 px |
-| Slider | 60 px tall; inset 18 px from the sheet content edges |
-| Track and range fill | 8 px tall; 4 px radius |
-| Handle | 20 px; touch target 48 × 48 px |
-| Halo | 52 px |
-| Results button | 50 px tall; min width 168 px; 25 px radius; 28 px side padding; 28 px above it |
+| Time stamps to slider | 22 px (no token) |
+| Slider | Track area 60 px tall; inset 18 px from the sheet content edges (no tokens) |
+| Track and range fill | 8 px tall; `radius/small` (4 px) |
+| Scale labels | `space/2` below the track area; centred under each end of the track |
+| Handle | 20 px knob; 48 × 48 px touch target |
+| Halo | 48 px |
+| Results button | 48 px tall; min width 168 px; `radius/full`; 28 px side padding; 28 px above it (no tokens) |
 
 **Layering, back to front:** halo, track and range fill, handle, then the handle touched last.
 
@@ -184,7 +188,7 @@ The sheet moves in 200 ms with a strong ease-out; feedback on handles and button
 
 ## Accessibility
 
-Each handle is its own adjustable control, and all text passes contrast requirements except the grey AM/PM label on the time stamp background.
+Each handle is its own adjustable control. All text passes contrast requirements except the scale labels.
 
 **Screen readers**
 
@@ -196,19 +200,23 @@ Each handle is its own adjustable control, and all text passes contrast requirem
 
 **Touch targets.** 48 × 48 px per handle, meeting Android's 48 dp and iOS's 44 pt minimums.
 
+**Text size.** All text follows the Library text styles, so it grows in the Extra Large (Accessibility) mode. In the prototype, set `data-text-size="extra-large"` on the page to try it.
+
 **Contrast (WCAG 2.2)**
 
 | Foreground | Background | Ratio | Result |
 | --- | --- | --- | --- |
-| #032D60 time | #EBF1FF | 12.0:1 | Pass |
-| #2654FF active time | #EBF1FF | 4.9:1 | Pass |
-| #8692A9 AM/PM | #EBF1FF | 2.8:1 | Fails 4.5:1 for 15 px text |
-| #8692A9 scale labels | #FFFFFF | 3.1:1 | Fails 4.5:1 for 12 px text |
-| #FFFFFF label | #2452FD | 5.7:1 | Pass |
-| #FFFFFF label | #204AE3 pressed | 6.7:1 | Pass |
-| #2452FD handle | #E1E8FA track | 4.6:1 | Passes 3:1 for non-text UI |
+| #032D60 time and AM/PM | #EBF1FF | 12.0:1 | Pass |
+| #2654FF active time and AM/PM | #EBF1FF | 4.9:1 | Pass |
+| #032D60 title | #FFFFFF | 13.6:1 | Pass |
+| #2654FF Reset | #FFFFFF | 5.5:1 | Pass |
+| #FFFFFF button label | #2654FF | 5.5:1 | Pass |
+| #7C88A3 scale labels | #FFFFFF | 3.6:1 | Fails 4.5:1 for 12 px text |
+| #2654FF handle | #E1E7F5 track | 4.5:1 | Passes 3:1 for non-text UI |
 
-**Fix needed:** darken the grey to #5F6A85, which reaches 4.8:1 on #EBF1FF and 5.4:1 on white, for both AM/PM and the scale labels.
+Disabled Reset is exempt from contrast requirements.
+
+**Fix needed:** the scale labels use `content/content/emphasis/secondary` (#7C88A3). Either switch them to `content/base/primary`, or add a darker secondary text token, for example #5F6A85 (5.4:1 on white).
 
 ## Edge cases and platform notes
 
