@@ -34,7 +34,7 @@ template.innerHTML = `
   .sheet {
     box-sizing: border-box;
     background: var(--surface-base-primary-default);
-    border-radius: 28px 28px 0 0;               /* no token (radius/x-large is 20) */
+    border-radius: var(--radius-xx-large) var(--radius-xx-large) 0 0;
     padding: 10px var(--space-24) var(--space-48);   /* 10px: no token */
     transform: translateY(calc(100% + 1px));
     transition: transform 200ms cubic-bezier(0, 1, 0.16, 1);
@@ -57,11 +57,11 @@ template.innerHTML = `
     margin: 0;
     text-align: center;
     color: var(--content-base-primary);
-    /* Figma: Avant Garde Demi 17px, which has no text style. Family and weight from headline/large. */
-    font-family: var(--headline-large-family), system-ui, sans-serif;
-    font-weight: var(--headline-large-weight);
-    font-size: 17px;
-    line-height: 1.3;
+    font-family: var(--title-medium-family), system-ui, sans-serif;
+    font-weight: var(--title-medium-weight);
+    font-size: var(--title-medium-size);
+    line-height: var(--title-medium-line-height);
+    letter-spacing: var(--title-medium-tracking);
   }
   .reset {
     all: unset;
@@ -78,7 +78,7 @@ template.innerHTML = `
     letter-spacing: var(--action-medium-tracking);
   }
   .reset:focus-visible { outline: 2px solid var(--border-accent-primary); outline-offset: 2px; border-radius: var(--radius-small); }
-  .reset:disabled { color: var(--content-base-tertiary); cursor: default; }
+  .reset:disabled { color: var(--content-content-emphasis-secondary); opacity: 0.5; cursor: default; }
   .times {
     display: flex;
     align-items: center;

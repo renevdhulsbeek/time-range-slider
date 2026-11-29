@@ -64,16 +64,15 @@ These come straight from the Figma components or the spec because the Library ha
 | Slider handle | 48 px touch target and halo, 20 px knob, 8 px dot |
 | Range slider | track height 60 |
 | Results button | height 48, min width 168, side padding 28 |
-| Sheet | max width 440, top radius 28, top padding 10, grabber 36 × 5, gaps 18 / 10 / 22 / 28, slider inset 18 |
-| Sheet title | Avant Garde Demi 17 px (no text style; family and weight come from `headline/large`) |
+| Sheet | max width 440, top padding 10, grabber 36 × 5, gaps 18 / 10 / 22 / 28, slider inset 18 |
 
-## Typography choices to confirm in Figma
+## Text styles
 
-The Figma components still use Nunito Sans for some text, which isn't part of the Library. The code uses the closest Library text style:
-
-| Text | In Figma | In code |
-| --- | --- | --- |
-| Time stamp — Period (AM/PM) | Nunito Sans Regular 15 | `body/medium` (Salesforce Sans Regular 16/24) |
-| Results button label | Nunito Sans ExtraBold 17 | `action/large` (Salesforce Sans Bold 16/24) |
-| Range slider scale labels | Nunito Sans Regular 12 | `caption/medium` (Salesforce Sans Regular 12/18) |
-| Sheet — Reset | Nunito Sans SemiBold 15 | `action/medium` (Salesforce Sans Bold 14/20) |
+| Text | Text style |
+| --- | --- |
+| Time stamp — Time | `title/large` |
+| Time stamp — Period (AM/PM) | `body/medium` |
+| Range slider — scale labels | `caption/medium` |
+| Results button — label | `action/large` |
+| Sheet — title | `title/medium` |
+| Sheet — Reset | `action/medium` |

@@ -24,6 +24,10 @@
       "$value": "20px",
       "$description": "Large corners (16) for big containers such as sheets."
     },
+    "xx-large": {
+      "$type": "dimension",
+      "$value": "40px"
+    },
     "full": {
       "$type": "dimension",
       "$value": "999px",

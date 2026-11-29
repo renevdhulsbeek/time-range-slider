@@ -119,6 +119,7 @@
   --radius-medium: 8px; /** Medium corners (8) for standard containers and controls. */
   --radius-large: 16px;
   --radius-x-large: 20px; /** Large corners (16) for big containers such as sheets. */
+  --radius-xx-large: 40px;
   --radius-full: 999px; /** Fully rounded: pills, avatars and circular buttons. */
   --space-0: 0px; /** 0px. Use for auto layout gap and padding. */
   --space-2: 2px; /** 2px. Use for auto layout gap and padding. */
