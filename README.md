@@ -24,6 +24,8 @@ index.html     Demo page
 
 ## Behaviour
 
+- On a desktop browser the screen shows in a 402 × 874 iPhone frame (iPhone 16 Pro Max, same as sf-flat-map). Below 500px wide, or on a touch device, it fills the viewport and uses the device's safe areas.
+
 - Two handles set the start and end time. They snap to 30-minute steps and always stay at least 30 minutes apart.
 - Pressing a handle shows a light blue halo behind the track, and the matching time stamp turns blue.
 - The results button counts mock sessions that fit fully inside the range.
